@@ -10,7 +10,12 @@ SELECT *,
         WHEN age_unit = 804 THEN age / 365.0
         WHEN age_unit = 805 THEN age / (365.0 * 24)
         ELSE NULL
-    END AS standardized_age
+    END AS standardized_age,
+    CASE
+        WHEN sex = 1 THEN 'Male'
+        WHEN sex = 2 THEN 'Female'
+        ELSE 'Unknown'
+    END AS standardized_sex
 FROM reports;
 
 -- 2. Process Reactions table: Filter out reports with missing outcomes
