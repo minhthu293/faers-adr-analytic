@@ -3,6 +3,11 @@
 ## Introduction
 A data analytics project for the FDA Adverse Event Reporting System (FAERS). The goal of this project is to build a Data Pipeline to clean raw data and extract clinical medical information regarding adverse drug reactions.
 
+## Tech Stack
+* **Data Extraction & Transformation:** Python
+* **Database & Data Warehousing:** PostgreSQL (DBeaver)
+* **Data Visualization & BI:** Power BI
+
 ## Data Pipeline Architecture
 
 ### 1. Database Initialization (`sql/01_init_schema.sql`)
@@ -31,3 +36,8 @@ Execute analytical queries and visualize the aggregated datasets in Power BI to 
 
 ### 5. Final Dashboard
 ![FAERS Pharmacovigilance Dashboard](images/dashboard_final.png)
+
+## How to Reproduce
+1. Execute `scripts/extract_faers.py` to parse raw JSON datasets into structured CSV files.
+2. Run the SQL scripts in the `sql/` directory sequentially (01 to 04) via DBeaver to initialize schemas, clean anomalies, and generate aggregated datasets.
+3. Open `dashboards/faers_geriatric_risk_dashboard.pbix` with Power BI Desktop to interact with the visual insights.
