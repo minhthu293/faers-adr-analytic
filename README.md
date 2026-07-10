@@ -3,37 +3,69 @@
 ## Business Problem
 Pharmacovigilance teams receive millions of spontaneous adverse event reports every year. However, extracting clinically meaningful safety signals from raw FAERS data remains challenging because of semi-structured JSON files, missing demographic information, and duplicated reports. 
 
-This project builds an end-to-end data pipeline to clean, structure, and analyze this data to extract actionable clinical insights regarding adverse drug reactions, specifically focusing on geriatric risks.
+This project builds an end-to-end data pipeline to clean, structure, and analyze this data to extract actionable pharmacovigilance insights from adverse drug reaction reports, specifically focusing on geriatric risks.
 
 ## Project Highlights
 - **Built ETL pipeline** using Python to process complex JSON files across 4 quarters.
 - **Processed over 1.4 million** spontaneous adverse event reports.
 - **Designed relational database (3NF)** to normalize clinical data.
 - **Optimized PostgreSQL storage** by 37% through targeted table rewriting.
-- **Created executive Power BI dashboard** for visual risk assessment.
+- **Developed an interactive Power BI dashboard** for visual risk assessment.
 - **Generated clinical safety insights** uncovering severe medication errors and direct toxicities.
 
 ## Dataset Overview
 - **Source:** openFDA Drug Event API (FAERS)
+- **Coverage:** 2025 Q1–Q4
 - **Format:** Semi-structured JSON
 - **Volume:** ~1.4M+ reports
-- **Entities:** Patients, Drugs, and Reactions
+- **Entities:**
+  - Reports
+  - Drugs
+  - Reactions
 
 ## Data Model (ERD)
-```text
-      Reports (Patient Data)
-               |
-               | (report_id)
-               |
-      +--------+--------+
-      |                 |
-    Drugs           Reactions
+```mermaid
+erDiagram
+    REPORTS ||--|{ DRUGS : "contains"
+    REPORTS ||--|{ REACTIONS : "manifests"
+
+    REPORTS {
+        string report_id PK
+        date receipt_date
+        int age
+        string age_unit
+        string sex
+        boolean serious
+        boolean serious_death
+    }
+    DRUGS {
+        string report_id FK
+        string drug_name
+        string route
+    }
+    REACTIONS {
+        string report_id FK
+        string reaction_term
+        string reaction_outcome
+    }
 ```
 
 ## Tech Stack
 * **Data Extraction & Transformation:** Python
 * **Database & Data Warehousing:** PostgreSQL (DBeaver)
 * **Data Visualization & BI:** Power BI
+
+## Skills Demonstrated
+- Python ETL
+- JSON Processing
+- Data Modeling
+- PostgreSQL
+- SQL
+- Data Cleaning
+- Exploratory Data Analysis
+- Business Analysis
+- Power BI
+- Healthcare Analytics
 
 ## Project Structure
 ```text
@@ -76,12 +108,20 @@ Execute analytical queries and visualize the aggregated datasets in Power BI to 
 Based on the data, the following strategic actions are recommended:
 * **Strengthen Pharmacovigilance:** Increase monitoring and enforce ECG checks for elderly patients prescribed QT-prolonging medications like Ondansetron.
 * **Investigate Prescribing Habits:** Investigate the frequent off-label use associated with fatal outcomes to enforce stricter clinical adherence.
-* **Improve Reporting Systems:** Advocate for making demographic fields (age, sex) mandatory in FDA reporting portals to resolve the 40% missing data gap.
+* **Improve Reporting Systems:** Encourage improvements in demographic data completeness to enhance future pharmacovigilance analyses.
 
 ## Final Dashboard
 ![FAERS Pharmacovigilance Dashboard](images/dashboard_final.png)
 
 ## How to Reproduce
+
+**Prerequisites**
+- Python 3.x
+- PostgreSQL
+- DBeaver (or any SQL client)
+- Power BI Desktop
+
+**Steps**
 1. Execute `scripts/extract_faers.py` to parse raw JSON datasets into structured CSV files.
 2. Run the SQL scripts in the `sql/` directory sequentially (01 to 04) via DBeaver to initialize schemas, clean anomalies, and generate aggregated datasets.
 3. Open `dashboards/faers_geriatric_risk_dashboard.pbix` with Power BI Desktop to interact with the visual insights.
