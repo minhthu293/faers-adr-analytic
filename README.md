@@ -20,7 +20,14 @@ A data analytics project for the FDA Adverse Event Reporting System (FAERS). The
   - **drugs_clean:** Rebuild the physical table to remove PostgreSQL Storage Bloat, reducing storage size by 37% (from 657MB to 412MB).
 
 ### 4. Data Analysis & Clinical Insights (`sql/04_data_analysis.sql`)
-- Execute analytical queries focused on geriatric risks (patients > 65 years old) to extract actionable pharmacovigilance insights:
-  - **Demographics & Polypharmacy:** Group patient records by age buckets using `CASE WHEN` to evaluate population distribution and data completeness.
-  - **Severity vs. Frequency:** Utilize the `serious_death = 1` flag to filter fatal outcomes, revealing that highly reported lifestyle drugs (e.g., Mounjaro) differ significantly from drugs with the highest mortality rates (e.g., Ondansetron, Carbidopa/Levodopa).
-  - **Safety Signal Deep-Dive:** Perform complex 3-table `JOIN`s to isolate specific adverse reactions (`reaction_term`) associated with fatal outcomes for targeted drugs. This successfully segregates actual drug toxicity (e.g., Ventricular fibrillation) from confounding factors like medical errors (Off-label use) or underlying disease progression.
+Execute analytical queries and visualize the aggregated datasets in Power BI to evaluate geriatric risks (patients > 65 years old). 
+
+**Key Clinical Insights Extracted:**
+* **The Data Quality Gap (Demographics):** The elderly group constitutes a significant portion of reports (22.01% with 312K cases). However, nearly 40% of the entire FAERS dataset lacks age data (Unknown), highlighting a critical data completeness challenge in real-world voluntary reporting systems.
+* **The Frequency vs. Severity Paradox:** The most frequently reported drugs are driven by market trends and chronic treatments (e.g., Mounjaro at 32K reports). Conversely, filtering by fatal outcomes (`serious_death = 1`) completely shifts the risk profile to narrow-therapeutic and specialty drugs like Ondansetron (2.9K deaths), Acetaminophen, and Carbidopa/Levodopa.
+* **Root Cause Analysis (Ondansetron Case Study):** A deep-dive 3-table `JOIN` isolating Ondansetron fatalities revealed two distinct risk categories:
+    * **Direct Toxicity:** 1,180 fatal cases were linked to Ventricular Fibrillation, validating the black-box warning for QT prolongation in elderly patients.
+    * **Medication Errors & Confounders:** A high mortality rate was also associated with "Off-label use" (1,373 cases) and underlying disease progression (COPD, Pleural effusion), indicating severe adherence and polypharmacy issues in geriatric care.
+
+### 5. Final Dashboard
+![FAERS Pharmacovigilance Dashboard](images/dashboard_final.png)
