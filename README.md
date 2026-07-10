@@ -1,12 +1,50 @@
 # FAERS Adverse Drug Reaction Analytics
 
-## Introduction
-A data analytics project for the FDA Adverse Event Reporting System (FAERS). The goal of this project is to build a Data Pipeline to clean raw data and extract clinical medical information regarding adverse drug reactions.
+## Business Problem
+Pharmacovigilance teams receive millions of spontaneous adverse event reports every year. However, extracting clinically meaningful safety signals from raw FAERS data remains challenging because of semi-structured JSON files, missing demographic information, and duplicated reports. 
+
+This project builds an end-to-end data pipeline to clean, structure, and analyze this data to extract actionable clinical insights regarding adverse drug reactions, specifically focusing on geriatric risks.
+
+## Project Highlights
+- **Built ETL pipeline** using Python to process complex JSON files across 4 quarters.
+- **Processed over 1.4 million** spontaneous adverse event reports.
+- **Designed relational database (3NF)** to normalize clinical data.
+- **Optimized PostgreSQL storage** by 37% through targeted table rewriting.
+- **Created executive Power BI dashboard** for visual risk assessment.
+- **Generated clinical safety insights** uncovering severe medication errors and direct toxicities.
+
+## Dataset Overview
+- **Source:** openFDA Drug Event API (FAERS)
+- **Format:** Semi-structured JSON
+- **Volume:** ~1.4M+ reports
+- **Entities:** Patients, Drugs, and Reactions
+
+## Data Model (ERD)
+```text
+      Reports (Patient Data)
+               |
+               | (report_id)
+               |
+      +--------+--------+
+      |                 |
+    Drugs           Reactions
+```
 
 ## Tech Stack
 * **Data Extraction & Transformation:** Python
 * **Database & Data Warehousing:** PostgreSQL (DBeaver)
 * **Data Visualization & BI:** Power BI
+
+## Project Structure
+```text
+faers-adr-analytics/
+├── data/           # Raw JSONs and transformed CSVs
+├── scripts/        # Python ETL scripts (e.g., extract_faers.py)
+├── sql/            # SQL scripts (01 to 04) for schema, cleaning, and analysis
+├── dashboards/     # Power BI files (.pbix)
+├── images/         # Dashboard screenshots
+└── README.md
+```
 
 ## Data Pipeline Architecture
 
@@ -34,7 +72,13 @@ Execute analytical queries and visualize the aggregated datasets in Power BI to 
     * **Direct Toxicity:** 1,180 fatal cases were linked to Ventricular Fibrillation, validating the black-box warning for QT prolongation in elderly patients.
     * **Medication Errors & Confounders:** A high mortality rate was also associated with "Off-label use" (1,373 cases) and underlying disease progression (COPD, Pleural effusion), indicating severe adherence and polypharmacy issues in geriatric care.
 
-### 5. Final Dashboard
+## Business Recommendations
+Based on the data, the following strategic actions are recommended:
+* **Strengthen Pharmacovigilance:** Increase monitoring and enforce ECG checks for elderly patients prescribed QT-prolonging medications like Ondansetron.
+* **Investigate Prescribing Habits:** Investigate the frequent off-label use associated with fatal outcomes to enforce stricter clinical adherence.
+* **Improve Reporting Systems:** Advocate for making demographic fields (age, sex) mandatory in FDA reporting portals to resolve the 40% missing data gap.
+
+## Final Dashboard
 ![FAERS Pharmacovigilance Dashboard](images/dashboard_final.png)
 
 ## How to Reproduce
